@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Тест{% endblock %}
+
+{% block content %}
+    <h2>Определение организма</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label for="habitat">Среда обитания:</label>
+        <select name="habitat" id="habitat">
+            <option value="water">Вода</option>
+            <option value="land">Суша</option>
+        </select>
+
+        <label>
+            <input type="checkbox" name="has_wings">
+            Есть крылья
+        </label>
+        <br><br>
+
+        <label>
+            <input type="checkbox" name="has_fur">
+            Есть шерсть
+        </label>
+        <br><br>
+
+        <button type="submit">Определить</button>
+    </form>
+
+    {% if result %}
+        <div class="result-box">
+            <h3>Результат: {{ result.name }}</h3>
+            <p>{{ result.description }}</p>
+            <a href="{% url 'organism_detail' result.id %}">Открыть полное описание</a>
+        </div>
+    {% endif %}
+
+    {% if message %}
+        <div class="result-box">
+            <p>{{ message }}</p>
+        </div>
+    {% endif %}
+{% endblock %}

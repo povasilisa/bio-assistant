@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Удалить {{ organism.name }}{% endblock %}
+
+{% block content %}
+    <h2>Удаление организма</h2>
+
+    <div class="card">
+        <p>Вы действительно хотите удалить <b>{{ organism.name }}</b>?</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Да, удалить</button>
+    </form>
+{% endblock %}

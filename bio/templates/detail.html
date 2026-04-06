@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ organism.name }}{% endblock %}
+
+{% block content %}
+    <h2>{{ organism.name }}</h2>
+
+    <div class="card">
+        <p><b>Среда обитания:</b> {{ organism.get_habitat_display }}</p>
+        <p><b>Есть крылья:</b> {% if organism.has_wings %}Да{% else %}Нет{% endif %}</p>
+        <p><b>Есть шерсть:</b> {% if organism.has_fur %}Да{% else %}Нет{% endif %}</p>
+        <p><b>Описание:</b> {{ organism.description }}</p>
+    </div>
+
+    <a class="button-link" href="{% url 'edit_organism' organism.id %}">Редактировать</a>
+    <a class="button-link" href="{% url 'delete_organism' organism.id %}">Удалить</a>
+{% endblock %}

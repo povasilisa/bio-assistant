@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Список организмов{% endblock %}
+
+{% block content %}
+    <h2>Список организмов</h2>
+
+    {% for org in organisms %}
+        <div class="card">
+            <h3>{{ org.name }}</h3>
+            <p>{{ org.description|truncatechars:120 }}</p>
+            <a href="{% url 'organism_detail' org.id %}">Подробнее</a>
+            |
+            <a href="{% url 'edit_organism' org.id %}">Редактировать</a>
+        </div>
+    {% empty %}
+        <p>Организмы пока не добавлены.</p>
+    {% endfor %}
+{% endblock %}
